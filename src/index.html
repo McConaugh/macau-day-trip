@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澳门漫游 · 一日游路线规划器</title>
+<meta name="description" content="选择口岸、出行人数、交通预算、必去景点与兴趣偏好，在模拟路网上规划澳门一日游。">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="basic">
+<div aria-hidden="true" style="height:0; width:0; position:absolute; overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="ic-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.8"/></symbol><symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.4 9a2.75 2.75 0 1 1 4 2.5q-1.4.7-1.4 2M12 17h.01"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.4"/></symbol><symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol><symbol id="ic-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="ic-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></symbol><symbol id="ic-fit" viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M4 16v4h4m8 0h4v-4"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5Q18 3 12 6v14"/></symbol><symbol id="ic-map" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6-12v15"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="ic-layers" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6v6l4 2"/></symbol><symbol id="ic-route" viewBox="0 0 24 24"><path d="M8 5h8a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h8"/><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="19" r="2.4"/></symbol><symbol id="ic-culture" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol><symbol id="ic-bag" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3zM9 10V6a3 3 0 0 1 6 0v4"/></symbol><symbol id="ic-cup" viewBox="0 0 24 24"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></symbol><symbol id="ic-game" viewBox="0 0 24 24"><path d="M9 17l-3 2a3 3 0 0 1-4-3L4 8q1-3 4-3l4 1 4-1q3 0 4 3l2 8a3 3 0 0 1-4 3l-3-2zM6 12h4m-2-2v4m7-1h.3m2-3h.3"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol><symbol id="ic-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.8"/><path d="M4 13l2-4 5-1 5 5h4M11 8l-2 6 5 3v5M8 17l-4 5"/></symbol><symbol id="ic-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="17" rx="3"/><path d="M4 7h16M4 13h16M7 16h1m8 0h1M7 21v1m10-1v1"/></symbol><symbol id="ic-rail" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 6h14M5 12h14M8 15h1m6 0h1M8 18l-3 4m11-4 3 4M7 20h10"/></symbol><symbol id="ic-taxi" viewBox="0 0 24 24"><path d="M3 18v-6l3-6h12l3 6v6zM4 12h16M6 15h2m8 0h2M6 18v3m12-3v3M10 3h4"/></symbol><symbol id="ic-food" viewBox="0 0 24 24"><path d="M5 3v6q0 4 3 4t3-4V3M8 3v18m11 0V3q-4 2-4 7v4h4"/></symbol><symbol id="ic-wallet" viewBox="0 0 24 24"><path d="M21 8H4C1 8 2 4 5 4h13v4M3 7v13h18V8m0 4h-6v4h6"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 21V4q3-3 8 0t7 0v10q-3 3-7 0t-8 0"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V12m8 8V4m8 16V9"/></symbol></defs></svg></div>
+<header><div class="wrap bar">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path fill="#116962" d="M2 11 14 6v27L2 38Z"/><path fill="#30988b" d="m16 6 11 5v27l-11-5Z"/><path fill="#116962" d="m29 11 11-5v27l-11 5Z"/><path fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" d="M7 28q2-11 11-5t15-3"/><circle cx="7" cy="28" r="2.7" fill="#fff"/><path d="M41 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0" fill="#e76836" stroke="#fff" stroke-width="1.7"/><circle cx="33" cy="10" r="3" fill="white"/></svg><h1>澳门漫游</h1><span>一日游路线规划器</span></div>
+<nav><button id="catalog"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg>景点图鉴</button><button id="help"><svg class="ic" aria-hidden="true"><use href="#ic-help"/></svg>规划说明</button><button id="export" class="outlined" disabled><svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg>导出行程</button></nav>
+</div></header>
+<main class="wrap">
+<div id="controls">
+<form id="form" class="panel" novalidate>
+<div class="headline"><h2>行程设置</h2><button type="button" id="reset" class="subtle"><svg class="ic" aria-hidden="true"><use href="#ic-reset"/></svg>重置</button></div>
+<div class="segments" aria-label="规划模式"><button type="button" id="basic" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg>基础版</button><button type="button" id="advanced" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg>进阶版</button></div>
+<div class="pair ports">
+<label>进入口岸<span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="enter"><option value="20">半岛口岸</option><option value="21">横琴口岸</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
+<button type="button" id="swap" aria-label="对调进出口岸" title="对调进出口岸"><svg class="ic" aria-hidden="true"><use href="#ic-swap"/></svg></button>
+<label>离开口岸<span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="exit"><option value="21">横琴口岸</option><option value="20">半岛口岸</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
+</div>
+<div class="pair">
+<div><label for="people">出行人数</label><div class="field stepper"><button type="button" id="less" aria-label="减少人数"><svg class="ic" aria-hidden="true"><use href="#ic-minus"/></svg></button><input id="people" aria-label="出行人数" type="number" value="2" min="1" step="1" max="50" required inputmode="numeric"><button type="button" id="more" aria-label="增加人数"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button></div></div>
+<label>最高交通总预算<span class="field cash"><input id="budget" type="number" min="0" value="120" max="999999" step="0.01" required inputmode="decimal"><small>MOP</small></span></label>
+</div>
+<div id="basic-time"></div>
+<section class="must" hidden>
+<div class="headline"><h3>必去景点 <small id="mcount"></small></h3><button id="clear" type="button" class="subtle">清空</button></div>
+<div id="choices"></div>
+</section>
+<section class="pref" hidden>
+<div class="headline"><h3>偏好权重 <button type="button" id="explain" aria-label="偏好权重说明"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg></button></h3><small id="prefhint">权重越高越优先</small></div>
+<div id="sliders"></div></section>
+<details id="timing" hidden><summary><svg class="ic" aria-hidden="true"><use href="#ic-clock"/></svg><span>时间与步行</span><small id="duration"></small><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></summary>
+<div id="timepair" class="pair">
+<label>出发时间<input type="time" id="from" class="field" value="09:00" required></label>
+<label>最晚抵达时间<input type="time" id="to" class="field" value="21:00" required></label>
+</div>
+<label id="walkLabel">全天步行上限<span class="field cash"><input type="number" id="walk" value="120" min="0" max="1440" required inputmode="numeric"><small>分钟</small></span></label>
+<p id="timingnote">进阶版会在生活类景点安排 75 分钟午餐及午休，另留 45 分钟晚餐。</p>
+</details>
+<p id="invalid" role="alert" hidden></p>
+<button class="primary" type="submit" id="plan"><svg class="ic" aria-hidden="true"><use href="#ic-route"/></svg><span>生成行程</span></button>
+</form>
+<div id="basic-stats"></div></div>
+<div id="result">
+<section class="panel atlas" id="map" aria-label="模拟路线地图">
+<div id="mapinner"><svg viewBox="0 0 480 730" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="自北向南为澳门半岛、氹仔、填海、路环" class="world" id="world">
+ <defs>
+  <path id="north" d="M175 49Q191 41 223 48L258 45Q278 46 298 69L343 93Q374 110 371 145L360 169Q361 187 380 196L387 220Q395 248 367 260L348 266L339 299Q331 311 312 311L285 321Q271 336 241 339L205 343Q185 340 172 317L161 311L140 317Q119 319 108 298L82 269Q55 250 61 215L81 186Q89 171 77 150L71 135Q69 115 90 108L122 102Q132 99 142 76Z"/>
+  <path id="south" d="M107 392Q122 363 157 367L197 376L224 363Q263 340 296 369L334 387Q370 395 366 413L351 447L369 477L365 509Q384 523 377 553L355 584L363 629Q373 652 340 677L307 684L281 709Q259 720 225 697L196 701Q140 706 121 678L105 659Q87 639 103 612L119 591L111 566L118 519L108 482L115 456Q87 450 89 427Z"/>
+  <clipPath id="southEdge"><use href="#south"/></clipPath>
+ </defs>
+ <g stroke-linecap="round" fill="none">
+  <path d="M153 290L157 423M218 305L236 411M308 279L321 438" stroke="#91c5cc" stroke-width="8"/>
+  <path d="M153 290L157 423M218 305L236 411M308 279L321 438" stroke="#f9ffff" stroke-width="5"/>
+  <path d="M79 552L173 552" stroke="#91c5cc" stroke-width="12"/>
+  <path d="M79 552L173 552" stroke="#fff" stroke-width="8"/>
+ </g>
+ <g fill="#f6f9f0" stroke-linejoin="round">
+  <g stroke="#bfe3e9" stroke-width="14"><use href="#north"/><use href="#south"/></g>
+  <g stroke="white" stroke-width="6"><use href="#north"/><use href="#south"/></g>
+  <use href="#north" fill="#f3f6ec"/>
+  <use href="#south" fill="#e5f2e5"/>
+ </g>
+ <g clip-path="url(#southEdge)">
+  <path d="M80 473L250 463L405 486V593L255 570L85 594Z" fill="#fcf4df"/>
+  <path d="M91 594L255 570L407 593V737H64Z" fill="#d7ecda"/>
+  <path d="M80 473L250 463L405 486M85 594L255 570L405 593" stroke="#a2baa9" stroke-width="1.8" stroke-dasharray="6 6" fill="none"/>
+ </g>
+ <g fill="none" stroke="#98bab1" stroke-width="1.3"><use href="#north"/><use href="#south"/></g>
+ <g font-size="17" fill="#346270" font-weight="630" text-anchor="middle">
+   <text x="422" y="127">澳门半岛</text>
+   <text x="418" y="421">氹仔</text>
+   <text x="418" y="531">填海</text>
+   <text x="418" y="643">路环</text>
+ </g>
+ <g stroke="#a2bdc0" stroke-width="1.5"><path d="M371 415h18M384 525h8M368 637h21"/></g>
+ <g id="lines"></g><g id="marks"></g>
+</svg>
+</div>
+<div class="maptitle"><svg class="ic" aria-hidden="true"><use href="#ic-map"/></svg>路线示意图</div>
+<div class="compass" aria-label="上北下南"><span>北</span><svg viewBox="0 0 22 27" aria-hidden="true"><path d="M11 1 1 26l10-5Z" fill="#2e5b69"/><path d="M11 1 21 26l-10-5Z" fill="#75b2ba"/></svg></div>
+<div class="zoom"><button data-zoom="in" title="放大" aria-label="放大地图"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button><button data-zoom="out" title="缩小" aria-label="缩小地图"><svg class="ic" aria-hidden="true"><use href="#ic-minus"/></svg></button><button data-zoom="fit" title="复位" aria-label="显示完整地图"><svg class="ic" aria-hidden="true"><use href="#ic-fit"/></svg></button></div>
+<div class="legend"><span>必去景点</span><span>已规划</span><span>未选入</span></div>
+</section>
+<section class="panel summary" id="summary" aria-live="polite"><div class="busy">正在规划行程…</div></section>
+</div>
+<div class="notice"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg><span>20 个模拟景点 · 仅计算全团交通费，不含门票及餐饮。地图、班次及价格仅供演示。</span></div>
+</main>
+<dialog id="dialog"><div class="headline"><h2 id="dialogtitle"></h2><button id="shut" aria-label="关闭弹窗"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="planner.js"></script><script src="app.js"></script>
+</body></html>

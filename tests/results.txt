@@ -1,0 +1,26 @@
+Each route lists attraction codes in order, followed by the group fare in MOP. A dash means no route in that category.
+┌─────────┬─────────────────────────────────────────────┬─────────────────┬──────────────┬───────────────────┐
+│ (index) │ Scenario                                    │ Best paid       │ Free route   │ Most attractions  │
+├─────────┼─────────────────────────────────────────────┼─────────────────┼──────────────┼───────────────────┤
+│ 0       │ '90 min, Peninsula Port round trip'         │ 'C / 39'        │ 'A / 0'      │ 'A / 0'           │
+│ 1       │ '90 min, Peninsula Port to Hengqin Port'    │ 'J / 96'        │ '—'          │ 'J / 96'          │
+│ 2       │ '90 min, Hengqin Port to Peninsula Port'    │ 'J / 96'        │ '—'          │ 'J / 96'          │
+│ 3       │ '90 min, Hengqin Port round trip'           │ 'P / 24'        │ '—'          │ 'P / 24'          │
+│ 4       │ '240 min, Peninsula Port to Hengqin Port'   │ 'AR / 12'       │ '—'          │ 'ACF / 33'        │
+│ 5       │ 'Basic ignores Advanced inputs, 90 min'     │ 'C / 39'        │ 'A / 0'      │ 'A / 0'           │
+│ 6       │ 'Basic defaults'                            │ 'ACFJGDHR / 12' │ '—'          │ 'ACFJKHORP / 24'  │
+│ 7       │ 'Basic ignores Advanced inputs, full day'   │ 'ACFJGDHR / 12' │ '—'          │ 'ACFJKHORP / 24'  │
+│ 8       │ 'Advanced defaults'                         │ 'ACFGOQR / 12'  │ '—'          │ 'BACFJMQR / 84'   │
+│ 9       │ 'Solo, Hengqin Port to Peninsula Port'      │ 'FJGD / 6'      │ '—'          │ 'MJFCA / 39'      │
+│ 10      │ 'Zero budget, Peninsula Port round trip'    │ '—'             │ 'ADHL / 0'   │ 'AFHB / 0'        │
+│ 11      │ 'Free Hengqin Port round trip with meals'   │ '—'             │ 'PMNOQR / 0' │ 'MOPSTR / 0'      │
+│ 12      │ 'Reverse trip requiring A and T'            │ 'STADEB / 12'   │ '—'          │ 'STOABHJ / 48'    │
+│ 13      │ '50 travelers with meals'                   │ 'ADMNOR / 300'  │ '—'          │ 'ADFJMORP / 1833' │
+│ 14      │ 'Too little time for all 20 required stops' │ '—'             │ '—'          │ '—'               │
+│ 15      │ 'Dinner window unavailable'                 │ '—'             │ '—'          │ '—'               │
+│ 16      │ 'Only 5 minutes available'                  │ '—'             │ '—'          │ '—'               │
+│ 17      │ 'Zero budget between ports'                 │ '—'             │ '—'          │ '—'               │
+│ 18      │ 'Culture preference'                        │ 'ACFGJOR / 12'  │ '—'          │ 'BACFJORP / 64'   │
+│ 19      │ 'Entertainment preference'                  │ 'ABEHOQR / 12'  │ '—'          │ 'BACFJORP / 64'   │
+└─────────┴─────────────────────────────────────────────┴─────────────────┴──────────────┴───────────────────┘
+Attraction and transport checks passed. 20 itinerary tests passed. The first 5 also matched independent exhaustive searches.

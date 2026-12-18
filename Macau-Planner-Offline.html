@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>澳门漫游 · 一日游路线规划器</title>
+<meta name="description" content="选择口岸、出行人数、交通预算、必去景点与兴趣偏好，在模拟路网上规划澳门一日游。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MiA0MiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjM4IiBhcmlhLWhpZGRlbj0idHJ1ZSI+PHBhdGggZmlsbD0iIzExNjk2MiIgZD0iTTIgMTEgMTQgNnYyN0wyIDM4WiIvPjxwYXRoIGZpbGw9IiMzMDk4OGIiIGQ9Im0xNiA2IDExIDV2MjdsLTExLTVaIi8+PHBhdGggZmlsbD0iIzExNjk2MiIgZD0ibTI5IDExIDExLTV2MjdsLTExIDVaIi8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjIuMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBkPSJNNyAyOHEyLTExIDExLTV0MTUtMyIvPjxjaXJjbGUgY3g9IjciIGN5PSIyOCIgcj0iMi43IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTQxIDEwYzAgNS04IDEyLTggMTJzLTgtNy04LTEyYTggOCAwIDAgMSAxNiAwIiBmaWxsPSIjZTc2ODM2IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS43Ii8+PGNpcmNsZSBjeD0iMzMiIGN5PSIxMCIgcj0iMyIgZmlsbD0id2hpdGUiLz48L3N2Zz4=">
+<style>*{box-sizing:border-box}html{--teal:#008479;--dark:#122e37;--muted:#647680;--line:#e0e8eb;--pale:#edf8f5;--orange:#ed7242;--font:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;scroll-behavior:smooth}body{background:#f4f7f8;margin:0;color:var(--dark);font:1rem/1.55 var(--font);font-variant-numeric:tabular-nums}
+button,select,input,textarea{font:inherit;color:inherit;background:none;border:0;min-width:0;margin:0;padding:0}button,summary,select,input[type=range]{cursor:pointer;touch-action:manipulation}button,nav,.bar,.brand,.segments,.headline,.field,summary,.weight,.main-action,.maptitle,.legend,.legend span,.notice,.tabs,.statnote,.leg,.leg span,.metrics span,.place,h3{display:flex;align-items:center}button{justify-content:center;gap:7px;font-weight:540;font-size:.9rem;line-height:1.4;border-radius:9px;transition:color .15s,background .15s,border-color .15s}button:hover:not(:disabled){color:var(--teal);background:#f0f8f6}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,input[type=range]:focus-visible,.pin:focus-visible .plate{outline:3px solid #ecad4a;outline-offset:2px}[hidden]{display:none!important}.ic{display:inline-block;width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}h1,h2,h3,p{margin:0}h1{font-size:1.42rem;font-weight:780;letter-spacing:.035em}h2{font-size:1.25rem;font-weight:730}h3{font-size:1rem;font-weight:650;gap:7px}small{font-size:.83rem;color:var(--muted);font-weight:450}
+.wrap{width:min(94%,1360px);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.bar{height:72px;justify-content:space-between}.brand{gap:12px}.brand>svg{height:40px;width:40px}.brand span{color:#596c74;font-size:.94rem;line-height:1.3;border-left:1px solid #cedbdf;padding-left:18px;margin-left:6px}nav{gap:16px}nav button{padding:10px 7px}.outlined{border:1px solid #b9d7d4;color:#006e65;padding:10px 17px}.outlined:hover{border-color:var(--teal)}
+main.wrap{display:grid;grid-template-columns:clamp(360px,29.8vw,397px) minmax(0,1fr);gap:24px;align-items:start;padding:24px 0 45px}.panel{background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 9px #26495505,0 1px 2px #21365203}form{padding:22px 24px 24px}.headline{justify-content:space-between;gap:8px}.subtle{color:var(--muted);font-size:.875rem;gap:5px}.subtle .ic{width:16px;height:16px}.segments,.tabs{background:#eef2f3;border-radius:11px;padding:4px;gap:4px}.segments{margin:17px 0 20px}.segments button{flex:1;height:40px;font-size:.96rem;color:#60727b;border-radius:8px}.segments button[aria-pressed=true],.segments button[aria-pressed=true]:hover,.primary,.primary:hover:not(:disabled){background:var(--teal);color:white;box-shadow:0 2px 4px #00534918}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.pair.ports{position:relative;gap:32px}.pair.ports #swap{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);height:28px;width:27px;color:#627880}label{display:block;font-size:.915rem;font-weight:580;min-width:0}.field{width:100%;height:44px;position:relative;border-radius:9px;background:#fff;border:1px solid #d3dfe1;margin-top:7px;font-size:1rem;font-weight:500;min-width:0}.field:focus-within,.field:focus{border-color:var(--teal);outline:2px solid #09887a21;outline-offset:0}select{width:100%;appearance:none;padding:0 25px 0 34px;height:100%;outline:0}.ports .ic{width:17px;height:17px}.ports .field .ic{pointer-events:none;position:absolute;color:var(--teal);left:11px}.ports label:last-child .ic:first-child{color:var(--orange)}.ports .field .ic:last-child{width:16px;left:auto;right:8px;color:#586f77}.field input{outline:none;width:100%;height:100%;appearance:textfield;-moz-appearance:textfield}.field input::-webkit-inner-spin-button,.field input::-webkit-outer-spin-button{appearance:none;margin:0}.stepper button{width:39px;height:100%;flex:none}.stepper input{text-align:center}.cash{padding:0 12px;gap:6px}.cash small{font:500 .86rem Arial,sans-serif}.must,.pref,details{padding-top:17px;border-top:1px solid #e7edef;margin-top:21px}#mcount{font-size:.8rem}#choices{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:13px}#choices button{position:relative;overflow:hidden;height:38px;font:550 1rem Arial,sans-serif;border:1px solid #d7e1e4;border-radius:8px;color:#304850}#choices button[aria-pressed=true]{background:#e6f7f3;border-color:#079889;color:#037a70;box-shadow:inset 0 0 0 .3px var(--teal);font-weight:700}#choices button:hover{border-color:var(--teal)}#choices .ic{display:none}#choices [aria-pressed=true] .ic{position:absolute;display:block;width:19px;height:19px;color:white;stroke-width:3.5;bottom:0;right:0;background:var(--teal);clip-path:polygon(100% 0,0 100%,100% 100%);padding:7px 0 0 7px}.pref h3 button{color:#89999f}.pref h3 .ic{width:16px;height:16px}#sliders{display:grid;gap:12px;margin:16px 0 5px}.weight{display:grid;grid-template-columns:20px 35px 1fr 29px;gap:8px;line-height:1.4;font-weight:500}.weight .ic{color:var(--hue);width:18px;height:18px}.c0{--hue:#009587}.c1{--hue:#ed8b36}.c2{--hue:#4b8adf}.c3{--hue:#9773de}output{text-align:right;font-size:.9rem;font-weight:580}input[type=range]{width:100%;appearance:none;height:22px;accent-color:var(--hue)}input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--hue) 0 var(--fill),#e9eef0 var(--fill));border-radius:20px}input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;border:2px solid white;box-shadow:0 1px 5px #16292e40;margin-top:-5px;background:var(--hue)}
+input[type=range]::-moz-range-track{height:6px;background:#e9eef0;border-radius:20px}input[type=range]::-moz-range-progress{height:6px;background:var(--hue);border-radius:20px}input[type=range]::-moz-range-thumb{width:12px;height:12px;background:var(--hue);border-radius:50%;border:2px solid white}
+summary{list-style:none;gap:8px;font-size:.91rem;font-weight:550}summary::-webkit-details-marker{display:none}summary small{margin-left:auto}summary .ic{width:17px;color:#6b7a81}details[open] summary .ic:last-child{transform:rotate(180deg)}input[type=time]{padding:0 9px}#walkLabel{margin-top:10px}details p,#invalid{color:#647780;font-size:.875rem;margin-top:12px}#invalid{color:#aa4225}
+.primary{width:100%;height:48px;margin-top:19px;font-size:1.025rem;font-weight:650;gap:10px;border-radius:11px}.primary:hover:not(:disabled){background:#006e67}
+.tripline{fill:none;stroke-linejoin:round;stroke-linecap:round}.port,.pin{filter:drop-shadow(0px 3px 4px #193a4850)}.pin{cursor:pointer;outline:none}.pin .plate{stroke:#fff;stroke-width:3.7;fill:#fff;transition:transform .15s}.pin:not(.req,.hit) .plate{stroke:#98a7aa;stroke-width:2.2}.pin.hit .plate{fill:var(--teal)}.pin.req .plate{fill:var(--orange)}.pin text,.port text{fill:white;text-anchor:middle;font-weight:680}.pin text{font:700 22px Arial;pointer-events:none}.pin:not(.req,.hit) text{fill:#4e666a}.pin:hover .plate,.pin:focus-visible .plate{transform:scale(1.11)}
+.timeline{position:relative;padding-top:3px}.timeline:before{content:"";position:absolute;top:22px;bottom:22px;left:87px;width:2px;background:repeating-linear-gradient(#b7cfcf 0 5px,transparent 5px 9px)}.event{display:grid;position:relative;grid-template-columns:60px 30px minmax(0,1fr) max-content;align-items:center;gap:13px;min-height:42px}.event time{font:650 1.01rem Arial,sans-serif}.event b{height:30px;line-height:30px;background:var(--teal);color:white;text-align:center;border-radius:50%;font-size:.95rem}.event b.req{background:var(--orange)}.terminal b{border-radius:9px;background:#183e4a;font-size:.88rem}.event strong{font-weight:640}.event span,.event>small{font-size:.9rem;color:var(--muted)}.event div small{display:inline-block;margin-left:13px}.leg{margin:5px 0 5px 114px;font-size:.88rem;color:#526873;gap:15px;justify-content:space-between}.leg span{gap:7px}.leg .ic{width:16px;height:16px}.meal{font-size:.9rem;color:#8a501d}.meal b{background:#fff0d9;color:#b66a20}.empty,.busy{padding:30px;text-align:center}.empty>.ic{width:32px;height:32px;color:var(--teal);margin-bottom:13px}.empty p{margin:12px auto 16px;max-width:440px}.empty button{margin:auto}.updating .summary{opacity:.55;pointer-events:none}
+
+dialog{border:none;color:var(--dark);border-radius:18px;padding:0 25px 24px;width:min(520px,92%);max-height:84dvh;box-shadow:0 24px 60px #003a4530}dialog::backdrop{background:#122f37a0;backdrop-filter:blur(3px)}dialog>.headline{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:20px 0 15px;z-index:2}#shut{height:33px;width:33px;background:#f1f5f5}#content>p{font-size:.96rem;line-height:1.8;color:#50666c;margin:.9em 0}#content h3{margin-top:19px}#content .outlined{margin-top:20px}.place{gap:15px;padding:15px 0;border-bottom:1px solid var(--line)}.place>b{font:700 1.15rem/38px Arial;text-align:center;background:var(--pale);color:var(--teal);width:38px;flex:none;border-radius:10px}.place div{display:grid;gap:2px}.place span{font-size:.86rem;color:var(--teal)}.place button{font-size:.85rem;margin-left:auto;color:var(--teal);padding:7px 11px;border:1px solid #bedad6;flex:none}.place button[aria-pressed=true]{background:var(--pale)}textarea{margin-top:12px;width:100%;font-size:.875rem}#toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,10px);opacity:0;transition:all .16s;pointer-events:none;color:white;padding:12px 20px;border-radius:12px;background:#18333ceb;z-index:10;width:max-content;max-width:94%;font-size:.94rem}#toast.on{transform:translate(-50%,0);opacity:1}
+
+/* The controls stay west of the north-up diagram. */
+:root{--panel-h:clamp(724px,calc(100dvh - 142px),844px);--pad:22px}
+body{background:#f4f7f8}
+.wrap{width:min(95%,1430px)}
+.bar{height:68px}
+main.wrap{padding:21px 0 16px;gap:18px;grid-template-columns:minmax(328px,1fr) minmax(380px,1.34fr) minmax(343px,1.09fr);align-items:start}
+#result{display:contents}
+#controls{display:flex;flex-direction:column;gap:16px;min-width:0}
+form.panel,.summary,.totals{padding:var(--pad)}
+.panel{border-radius:17px}
+#basic-stats:empty{display:none}
+#basic-time .pair{margin-top:19px}
+body[data-mode=basic] .primary{margin-top:24px}
+body[data-mode=basic] .legend span:first-child{display:none}
+body[data-mode=advanced] form{padding-block:16px}
+body[data-mode=advanced] .segments{margin:12px 0 14px}
+body[data-mode=advanced] .pair{margin-top:11px}
+body[data-mode=advanced] .field{height:40px;margin-top:5px}
+body[data-mode=advanced] .primary{margin-top:13px;height:44px}
+body[data-mode=advanced] .segments button{height:35px}
+.must,.pref,details{padding-top:12px;margin-top:14px}
+#choices{gap:7px;margin-top:10px}
+#choices button{height:34px}
+#sliders{margin:11px 0 3px;gap:10px}
+#timingnote{font-size:.85rem}
+input[type=time]{width:100%;min-width:0}
+input[type=time]::-webkit-date-and-time-value{text-align:left}
+#map{position:relative;isolation:isolate;overflow:hidden;height:var(--panel-h);background:#d9eff5;border-color:#c8e4ea}
+#mapinner,.world{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+#mapinner{top:15px;height:calc(100% - 65px)}
+.zooming #mapinner{cursor:grab;touch-action:none}.zooming #mapinner:active{cursor:grabbing}
+.maptitle,.legend,.legend span,.statnote,.notice,.metrics span,.tabs{display:flex;align-items:center}
+.maptitle,.legend,.zoom,.compass{position:absolute;z-index:1}
+.maptitle{left:17px;top:17px;gap:7px;font-size:.95rem;font-weight:655;color:#285664;pointer-events:none}
+.maptitle .ic{width:18px;color:#187c79}
+.compass{right:18px;top:12px;display:grid;justify-items:center;font-size:13px;color:#295360;font-weight:650;gap:2px;pointer-events:none}
+.compass svg{width:18px}
+.legend,.zoom{border-radius:10px;background:#ffffffed;box-shadow:0 2px 6px #2449580b}
+.zoom{bottom:14px;right:14px;overflow:hidden;display:flex}
+.zoom button{width:34px;height:35px;border-radius:0}
+.zoom button+button{border-left:1px solid var(--line)}
+.legend{left:14px;bottom:14px;gap:12px;padding:0 11px;color:#354f57;font-size:.8125rem;font-weight:500;height:35px}
+.legend span{gap:5px}
+.legend span:before{content:'';display:block;width:10px;height:10px;border-radius:50%;background:var(--orange)}
+.legend span:nth-child(2):before{background:var(--teal)}
+.legend span:nth-child(3):before{background:white;border:1.5px solid #819499;box-sizing:border-box}
+.pin,.port{filter:drop-shadow(0 2px 2px #274a5032)}
+.pin .plate{stroke-width:3}
+.pin text{font-size:21px}
+.pin:not(.req,.hit) .plate{stroke:#97aeac;stroke-width:1.65}
+.port text{font-family:var(--font)}
+.notice{grid-column:1/-1;font-size:.86rem;line-height:1.5;gap:7px;color:#667983;justify-content:center}
+.notice .ic,.statnote .ic{width:16px;height:16px}
+.tabs{margin:16px 0 4px;background:#f0f4f5}
+.tabs button{flex:1;height:35px;color:#596d73;border-radius:7px;font-size:.91rem;white-space:nowrap}
+.tabs button[aria-pressed=true]{background:white;color:#007469;box-shadow:0 1px 5px #15435216;font-weight:670}
+.summary{min-width:0;height:var(--panel-h);display:flex;flex-direction:column}
+.summary>*{flex:none}
+.summary .timeline{position:relative;overflow-y:auto;flex:1;min-height:130px;scrollbar-width:thin;scrollbar-color:#cedddf transparent;padding-right:9px;outline-color:var(--teal)}
+.timeline:before{content:none}
+.event{grid-template-columns:52px 29px minmax(0,1fr) auto;gap:10px;min-height:42px;margin:1px 0}
+.event b{width:29px;height:29px;line-height:29px;z-index:1}
+.event time{font-size:.97rem}
+.event div small{margin-left:0;display:block;font-size:.79rem;line-height:1.6}
+.event strong{font-size:.985rem}
+.event span,.event>small{font-size:.85rem}
+.leg{font-size:.85rem;margin:0;line-height:1.55;padding:8px 0 8px 101px;gap:3px;position:relative}
+.leg:before,.event:not(:first-child):before,.event:not(:last-child):after{position:absolute;content:'';width:1px;border-left:2px dashed #c6d8d7;left:76px;top:0;bottom:0}
+.event:not(:first-child):before{bottom:50%;top:-2px}
+.event:not(:last-child):after{top:50%;bottom:-2px}
+.leg span{gap:5px}
+.leg .ic{width:15px;height:15px}
+.routehead{padding:16px 0 13px;margin-top:5px}
+.routehead small{font-size:.865rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr;row-gap:18px;padding:18px 0}
+.metrics>div{line-height:1.35;min-width:0}
+.metrics>div:nth-child(even){border-left:1px solid var(--line);padding-left:23px}
+.metrics span{gap:7px;color:#546f77;font-size:.89rem}
+.metrics b{display:block;margin-top:6px;font:640 1.62rem/1.25 Arial,var(--font)}
+.metrics small{font:500 .88rem var(--font);margin:0 4px}
+.metrics>div:last-child b,.metrics span .ic{color:var(--teal)}
+.metrics span .ic{width:17px;height:17px}
+.statnote{align-items:flex-start;background:#eff8f6;border-radius:9px;color:#256861;padding:10px 12px;font-size:.84rem;gap:7px;line-height:1.6}
+.statnote .ic{margin-top:3px}
+[data-mode=advanced] .metrics{padding:13px 0;row-gap:11px}
+[data-mode=advanced] .metrics b{font-size:1.32rem;margin-top:3px}
+[data-mode=advanced] .routehead{margin-top:2px}
+.empty,.busy{margin:auto;text-align:center}
+.empty p{margin:14px 0}.empty button{margin:auto}
+.empty>.ic{width:32px;height:32px;color:var(--teal)}
+.updating .summary,.waiting{opacity:.54;pointer-events:none}
+#basic-stats,#map{scroll-margin-top:12px}
+[aria-busy=true] .timeline{pointer-events:none}
+@media(min-width:1001px){
+ main.wrap:not(:has(details[open]:not([hidden]))) :is(#map,#summary){min-height:100%}
+ body[data-mode=basic] #controls:has(.totals){min-height:var(--panel-h)}
+ body[data-mode=basic] #basic-stats:has(.totals){display:flex;flex:1}
+ body[data-mode=basic] .totals{width:100%;display:flex;flex-direction:column;justify-content:space-between}
+}
+@media(max-width:1240px){
+ :root{--pad:16px}
+ .wrap{width:97%}
+ main.wrap{gap:12px;grid-template-columns:minmax(302px,1fr) minmax(328px,1.24fr) minmax(316px,1.06fr)}
+ .ports .field .ic{left:7px}.ports .field .ic:last-child{right:5px}
+ .ports select{font-size:.93rem;padding-left:27px;padding-right:19px}
+ .pair.ports{gap:28px}
+ .zoom{right:8px;bottom:11px}
+ .zoom button{width:30px;height:32px}
+ .legend{left:9px;bottom:11px;gap:9px;padding:0 9px;font-size:.775rem;height:32px}
+ .leg,.leg small{font-size:.79rem}
+ .tabs button{font-size:.845rem}
+ .summary .timeline{padding-right:4px}
+ .event span,.event>small{font-size:.81rem}
+ .event strong{font-size:.92rem}
+ .stepper button{width:33px}
+}
+@media(min-width:1001px) and (max-height:875px){
+ :root{--panel-h:clamp(694px,calc(100dvh - 93px),776px);--pad:16px}
+ .bar{height:58px}
+ main.wrap{padding-top:12px}
+ .segments{margin:12px 0}
+ .field{height:40px}
+ .pair,#basic-time .pair{margin-top:13px}
+ body[data-mode=basic] .primary{margin-top:18px;height:45px}
+ .metrics{padding:12px 0;row-gap:11px}.metrics b{font-size:1.48rem}
+ .must,.pref,details{margin-top:8px;padding-top:8px}
+ body[data-mode=advanced] form{padding-block:12px}
+ body[data-mode=advanced] .segments{margin:9px 0}
+ body[data-mode=advanced] .pair{margin-top:9px}
+ body[data-mode=advanced] .primary{margin-top:9px;height:42px}
+ #sliders{gap:6px;margin:8px 0 0}
+ #choices{gap:6px;margin-top:7px}
+ #choices button{height:32px}
+}
+@media(max-width:1000px){
+ .wrap{width:95%}
+ main.wrap{grid-template-columns:minmax(300px,1fr) minmax(360px,1.24fr);padding-top:15px;gap:15px}
+ .bar{height:61px}.brand span{display:none}.brand h1{font-size:1.24rem}.brand>svg{width:34px}
+ #summary{grid-column:1/-1;height:auto}
+ .summary .timeline{overflow-y:visible}
+ .summary .metrics{grid-template-columns:repeat(4,1fr)}
+ .summary .metrics>div{padding-left:15px}
+ .summary .metrics>div:first-child{padding-left:0}
+ .summary .metrics>div:nth-child(3){border-left:1px solid var(--line)}
+ .event div small{display:inline-block;margin-left:12px}
+ .notice{align-items:flex-start}
+ .notice .ic{margin-top:3px}
+}
+@media(max-width:760px){
+ .wrap{width:min(94%,540px)}.bar{height:57px}
+ .brand{gap:6px}.brand>svg{width:31px}.brand h1{font-size:1.1rem}nav{gap:1px}nav button{font-size:.815rem;gap:3px;padding:6px}nav button .ic{display:none}nav .outlined{padding:7px 8px;margin-left:3px}
+ main.wrap{display:flex;flex-direction:column;gap:14px}
+ #controls,.summary,.atlas{width:100%}
+ #controls{gap:14px}
+ #map{aspect-ratio:480/790;height:auto}
+ .world{overflow:visible}
+ .maptitle{top:12px;left:12px;font-size:.85rem}
+ .maptitle .ic{height:16px;width:16px}
+ .compass{right:13px;top:9px}
+ .compass svg{width:15px}
+ .pin .plate{r:22px}.pin text{font-size:23px}
+ .event div small{display:block;margin:0}
+ .summary .metrics{grid-template-columns:1fr 1fr}
+ .summary .metrics>div:nth-child(3){border:none;padding-left:0}
+ .summary .metrics b{font-size:1.35rem}
+ .metrics{row-gap:12px;padding:12px 0}
+ .metrics b{font-size:1.33rem}
+ .metrics b small{margin:0 3px}
+ .metrics>div:nth-child(even){padding-left:15px}
+ .statnote{padding:8px 10px}
+ .pair,#basic-time .pair{margin-top:13px}
+ .segments{margin:13px 0}
+ .field{height:42px}
+ h2{font-size:1.12rem}
+ .totals h2{font-size:1rem}
+ .place{gap:9px}.place>b{width:32px}.place button{padding:6px}.place small{font-size:.77rem}dialog{padding:0 15px 18px}
+}
+@media(max-width:375px){
+ .brand>svg{width:25px}.brand h1{font-size:.98rem}nav button,.outlined{font-size:.76rem}nav button{padding:5px 4px}
+ .legend{padding:0 5px;font-size:12px;gap:6px}
+ .zoom button{width:26px}
+ .field select{padding-left:24px;font-size:.85rem}
+ .ports .field .ic{left:4px;width:15px}
+ .stepper button{width:30px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body data-mode="basic">
+<div aria-hidden="true" style="height:0; width:0; position:absolute; overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="ic-pin" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.8"/></symbol><symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.4 9a2.75 2.75 0 1 1 4 2.5q-1.4.7-1.4 2M12 17h.01"/></symbol><symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.4"/></symbol><symbol id="ic-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol><symbol id="ic-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="ic-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="ic-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="ic-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol><symbol id="ic-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol><symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 13l5 5L20 6"/></symbol><symbol id="ic-fit" viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M4 16v4h4m8 0h4v-4"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5Q18 3 12 6v14"/></symbol><symbol id="ic-map" viewBox="0 0 24 24"><path d="M2 5l7-2 6 3 7-2v15l-7 2-6-3-7 2zM9 3v15m6-12v15"/></symbol><symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol><symbol id="ic-layers" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol><symbol id="ic-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 6v6l4 2"/></symbol><symbol id="ic-route" viewBox="0 0 24 24"><path d="M8 5h8a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 0 0 7h8"/><circle cx="5" cy="5" r="2.4"/><circle cx="19" cy="19" r="2.4"/></symbol><symbol id="ic-culture" viewBox="0 0 24 24"><path d="M2 9l10-6 10 6zM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></symbol><symbol id="ic-bag" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3zM9 10V6a3 3 0 0 1 6 0v4"/></symbol><symbol id="ic-cup" viewBox="0 0 24 24"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-2v2m4-2v2"/></symbol><symbol id="ic-game" viewBox="0 0 24 24"><path d="M9 17l-3 2a3 3 0 0 1-4-3L4 8q1-3 4-3l4 1 4-1q3 0 4 3l2 8a3 3 0 0 1-4 3l-3-2zM6 12h4m-2-2v4m7-1h.3m2-3h.3"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol><symbol id="ic-walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="1.8"/><path d="M4 13l2-4 5-1 5 5h4M11 8l-2 6 5 3v5M8 17l-4 5"/></symbol><symbol id="ic-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="17" rx="3"/><path d="M4 7h16M4 13h16M7 16h1m8 0h1M7 21v1m10-1v1"/></symbol><symbol id="ic-rail" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 6h14M5 12h14M8 15h1m6 0h1M8 18l-3 4m11-4 3 4M7 20h10"/></symbol><symbol id="ic-taxi" viewBox="0 0 24 24"><path d="M3 18v-6l3-6h12l3 6v6zM4 12h16M6 15h2m8 0h2M6 18v3m12-3v3M10 3h4"/></symbol><symbol id="ic-food" viewBox="0 0 24 24"><path d="M5 3v6q0 4 3 4t3-4V3M8 3v18m11 0V3q-4 2-4 7v4h4"/></symbol><symbol id="ic-wallet" viewBox="0 0 24 24"><path d="M21 8H4C1 8 2 4 5 4h13v4M3 7v13h18V8m0 4h-6v4h6"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 21V4q3-3 8 0t7 0v10q-3 3-7 0t-8 0"/></symbol><symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V12m8 8V4m8 16V9"/></symbol></defs></svg></div>
+<header><div class="wrap bar">
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><path fill="#116962" d="M2 11 14 6v27L2 38Z"/><path fill="#30988b" d="m16 6 11 5v27l-11-5Z"/><path fill="#116962" d="m29 11 11-5v27l-11 5Z"/><path fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" d="M7 28q2-11 11-5t15-3"/><circle cx="7" cy="28" r="2.7" fill="#fff"/><path d="M41 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0" fill="#e76836" stroke="#fff" stroke-width="1.7"/><circle cx="33" cy="10" r="3" fill="white"/></svg><h1>澳门漫游</h1><span>一日游路线规划器</span></div>
+<nav><button id="catalog"><svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg>景点图鉴</button><button id="help"><svg class="ic" aria-hidden="true"><use href="#ic-help"/></svg>规划说明</button><button id="export" class="outlined" disabled><svg class="ic" aria-hidden="true"><use href="#ic-download"/></svg>导出行程</button></nav>
+</div></header>
+<main class="wrap">
+<div id="controls">
+<form id="form" class="panel" novalidate>
+<div class="headline"><h2>行程设置</h2><button type="button" id="reset" class="subtle"><svg class="ic" aria-hidden="true"><use href="#ic-reset"/></svg>重置</button></div>
+<div class="segments" aria-label="规划模式"><button type="button" id="basic" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#ic-compass"/></svg>基础版</button><button type="button" id="advanced" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#ic-layers"/></svg>进阶版</button></div>
+<div class="pair ports">
+<label>进入口岸<span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="enter"><option value="20">半岛口岸</option><option value="21">横琴口岸</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
+<button type="button" id="swap" aria-label="对调进出口岸" title="对调进出口岸"><svg class="ic" aria-hidden="true"><use href="#ic-swap"/></svg></button>
+<label>离开口岸<span class="field"><svg class="ic" aria-hidden="true"><use href="#ic-pin"/></svg><select id="exit"><option value="21">横琴口岸</option><option value="20">半岛口岸</option></select><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></span></label>
+</div>
+<div class="pair">
+<div><label for="people">出行人数</label><div class="field stepper"><button type="button" id="less" aria-label="减少人数"><svg class="ic" aria-hidden="true"><use href="#ic-minus"/></svg></button><input id="people" aria-label="出行人数" type="number" value="2" min="1" step="1" max="50" required inputmode="numeric"><button type="button" id="more" aria-label="增加人数"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button></div></div>
+<label>最高交通总预算<span class="field cash"><input id="budget" type="number" min="0" value="120" max="999999" step="0.01" required inputmode="decimal"><small>MOP</small></span></label>
+</div>
+<div id="basic-time"></div>
+<section class="must" hidden>
+<div class="headline"><h3>必去景点 <small id="mcount"></small></h3><button id="clear" type="button" class="subtle">清空</button></div>
+<div id="choices"></div>
+</section>
+<section class="pref" hidden>
+<div class="headline"><h3>偏好权重 <button type="button" id="explain" aria-label="偏好权重说明"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg></button></h3><small id="prefhint">权重越高越优先</small></div>
+<div id="sliders"></div></section>
+<details id="timing" hidden><summary><svg class="ic" aria-hidden="true"><use href="#ic-clock"/></svg><span>时间与步行</span><small id="duration"></small><svg class="ic" aria-hidden="true"><use href="#ic-chev"/></svg></summary>
+<div id="timepair" class="pair">
+<label>出发时间<input type="time" id="from" class="field" value="09:00" required></label>
+<label>最晚抵达时间<input type="time" id="to" class="field" value="21:00" required></label>
+</div>
+<label id="walkLabel">全天步行上限<span class="field cash"><input type="number" id="walk" value="120" min="0" max="1440" required inputmode="numeric"><small>分钟</small></span></label>
+<p id="timingnote">进阶版会在生活类景点安排 75 分钟午餐及午休，另留 45 分钟晚餐。</p>
+</details>
+<p id="invalid" role="alert" hidden></p>
+<button class="primary" type="submit" id="plan"><svg class="ic" aria-hidden="true"><use href="#ic-route"/></svg><span>生成行程</span></button>
+</form>
+<div id="basic-stats"></div></div>
+<div id="result">
+<section class="panel atlas" id="map" aria-label="模拟路线地图">
+<div id="mapinner"><svg viewBox="0 0 480 730" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="自北向南为澳门半岛、氹仔、填海、路环" class="world" id="world">
+ <defs>
+  <path id="north" d="M175 49Q191 41 223 48L258 45Q278 46 298 69L343 93Q374 110 371 145L360 169Q361 187 380 196L387 220Q395 248 367 260L348 266L339 299Q331 311 312 311L285 321Q271 336 241 339L205 343Q185 340 172 317L161 311L140 317Q119 319 108 298L82 269Q55 250 61 215L81 186Q89 171 77 150L71 135Q69 115 90 108L122 102Q132 99 142 76Z"/>
+  <path id="south" d="M107 392Q122 363 157 367L197 376L224 363Q263 340 296 369L334 387Q370 395 366 413L351 447L369 477L365 509Q384 523 377 553L355 584L363 629Q373 652 340 677L307 684L281 709Q259 720 225 697L196 701Q140 706 121 678L105 659Q87 639 103 612L119 591L111 566L118 519L108 482L115 456Q87 450 89 427Z"/>
+  <clipPath id="southEdge"><use href="#south"/></clipPath>
+ </defs>
+ <g stroke-linecap="round" fill="none">
+  <path d="M153 290L157 423M218 305L236 411M308 279L321 438" stroke="#91c5cc" stroke-width="8"/>
+  <path d="M153 290L157 423M218 305L236 411M308 279L321 438" stroke="#f9ffff" stroke-width="5"/>
+  <path d="M79 552L173 552" stroke="#91c5cc" stroke-width="12"/>
+  <path d="M79 552L173 552" stroke="#fff" stroke-width="8"/>
+ </g>
+ <g fill="#f6f9f0" stroke-linejoin="round">
+  <g stroke="#bfe3e9" stroke-width="14"><use href="#north"/><use href="#south"/></g>
+  <g stroke="white" stroke-width="6"><use href="#north"/><use href="#south"/></g>
+  <use href="#north" fill="#f3f6ec"/>
+  <use href="#south" fill="#e5f2e5"/>
+ </g>
+ <g clip-path="url(#southEdge)">
+  <path d="M80 473L250 463L405 486V593L255 570L85 594Z" fill="#fcf4df"/>
+  <path d="M91 594L255 570L407 593V737H64Z" fill="#d7ecda"/>
+  <path d="M80 473L250 463L405 486M85 594L255 570L405 593" stroke="#a2baa9" stroke-width="1.8" stroke-dasharray="6 6" fill="none"/>
+ </g>
+ <g fill="none" stroke="#98bab1" stroke-width="1.3"><use href="#north"/><use href="#south"/></g>
+ <g font-size="17" fill="#346270" font-weight="630" text-anchor="middle">
+   <text x="422" y="127">澳门半岛</text>
+   <text x="418" y="421">氹仔</text>
+   <text x="418" y="531">填海</text>
+   <text x="418" y="643">路环</text>
+ </g>
+ <g stroke="#a2bdc0" stroke-width="1.5"><path d="M371 415h18M384 525h8M368 637h21"/></g>
+ <g id="lines"></g><g id="marks"></g>
+</svg>
+</div>
+<div class="maptitle"><svg class="ic" aria-hidden="true"><use href="#ic-map"/></svg>路线示意图</div>
+<div class="compass" aria-label="上北下南"><span>北</span><svg viewBox="0 0 22 27" aria-hidden="true"><path d="M11 1 1 26l10-5Z" fill="#2e5b69"/><path d="M11 1 21 26l-10-5Z" fill="#75b2ba"/></svg></div>
+<div class="zoom"><button data-zoom="in" title="放大" aria-label="放大地图"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg></button><button data-zoom="out" title="缩小" aria-label="缩小地图"><svg class="ic" aria-hidden="true"><use href="#ic-minus"/></svg></button><button data-zoom="fit" title="复位" aria-label="显示完整地图"><svg class="ic" aria-hidden="true"><use href="#ic-fit"/></svg></button></div>
+<div class="legend"><span>必去景点</span><span>已规划</span><span>未选入</span></div>
+</section>
+<section class="panel summary" id="summary" aria-live="polite"><div class="busy">正在规划行程…</div></section>
+</div>
+<div class="notice"><svg class="ic" aria-hidden="true"><use href="#ic-info"/></svg><span>20 个模拟景点 · 仅计算全团交通费，不含门票及餐饮。地图、班次及价格仅供演示。</span></div>
+</main>
+<dialog id="dialog"><div class="headline"><h2 id="dialogtitle"></h2><button id="shut" aria-label="关闭弹窗"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script id="solver-source">'use strict';
+// All time windows, prices and geometry below are illustrative.
+const Macau=(()=>{
+ const groups=['澳门半岛','氹仔','填海','路环'];
+ const data=[
+ // x, y, tags, visit minutes, opening, closing, name, rail, shuttle
+ [189,101,[0],55,510,1010,'历史遗迹'],
+ [279,97,[1,2],55,540,1220,'老城商街'],
+ [122,151,[0,2],60,480,1110,'葡式街区'],
+ [217,159,[3,1],75,630,1290,'观光塔',1,20],
+ [324,153,[0,3],65,600,1080,'海滨展馆',1],
+ [98,216,[2],55,450,930,'早市茶楼'],
+ [177,221,[0],70,540,1020,'艺术博物馆'],
+ [263,213,[1,0],60,660,1200,'文创商圈'],
+ [351,223,[3],75,840,1320,'剧场'],
+ [144,280,[2,1],55,600,1290,'美食街'],
+ [225,304,[0,2],65,480,1110,'滨海公园',1],
+ [308,282,[3,1],70,780,1320,'夜景广场',1,20],
+ [151,425,[0,2],55,480,1110,'花园村落'],
+ [235,408,[1,2,0],70,570,1230,'市集街区'],
+ [317,435,[0],60,540,1080,'旧宅展馆',1],
+ [159,523,[1,3],65,600,1320,'综合商城',1,21],
+ [248,505,[3],75,660,1300,'主题乐园',1],
+ [330,541,[2,3],55,660,1290,'滨水餐区',1,21],
+ [178,635,[0,2],65,480,1160,'渔村老街'],
+ [287,649,[3,2],65,510,1140,'海滩公园'],
+ [232,43,[],0,0,1440,'半岛口岸'],
+ [65,552,[],0,0,1440,'横琴口岸',1]
+ ];
+ const points=data.map(([x,y,tags,dur,open,close,title,rail=0,shuttle=-1],id)=>{
+   const zone=id<12||id===20?0:id<15?1:id<18||id===21?2:3;
+   return {id,x,y,tags,dur,open,close,title,rail,shuttle,zone,code:id<20?String.fromCharCode(65+id):title};
+ });
+ const places=points.slice(0,20),ports=points.slice(20);
+ const modes=['步行','公交','轻轨','打车','发财车'];
+ function options(i,j,p){
+  if(i===j)return [{mode:0,min:0,walk:0,cost:0}];
+  const s=points[i],d=points[j],cross=(s.zone===0)!==(d.zone===0);
+  const km=Math.hypot(s.x-d.x,s.y-d.y)*.0135+(cross?1.7:0);
+  const ceil5=v=>5*Math.ceil(v/5),walk=ceil5(km*60/4.5),roads=[];
+  if(!cross&&walk<=30)roads.push({mode:0,min:walk,walk,cost:0});
+  if(km>1.1){
+    const transfer=cross?km>6.7:km>3.5;
+    roads.push({mode:1,min:ceil5(10+km*3+(transfer?15:0)),walk:transfer?10:5,cost:6*p,transfer});
+    if(s.rail&&d.rail)roads.push({mode:2,min:ceil5(7+km*1.9),walk:5,cost:p*(km<2?6:km<4?8:12)});
+    roads.push({mode:3,min:ceil5(4+km*2.4),walk:0,cost:Math.ceil(p/4)*(21+2*Math.ceil(Math.max(0,km*1000-1600)/220))});
+  }
+  if(s.shuttle===j||d.shuttle===i)roads.push({mode:4,min:ceil5(22+km*3),walk:5,cost:0});
+  return roads;
+ }
+ function solve(cfg){
+  const adv=cfg.mode==='advanced', {from,to,start,end,budget,people}=cfg;
+  const maxWalk=adv?cfg.walk??120:Infinity;
+  const required=adv?(cfg.must||[]).reduce((m,i)=>m|1<<i,0):0;
+  const weights=adv?cfg.weights||[]:[];
+  const total=weights.reduce((s,x)=>s+x,0),den=6*(total||4);
+  const score=places.map(p=>adv?p.tags.reduce((s,j)=>s+(total?weights[j]:1),0)*6/p.tags.length:0);
+  const value=score.map(s=>den+2*s);
+  const roads=points.map(a=>points.map(b=>options(a.id,b.id,people).sort((a,b)=>a.cost-b.cost||a.min-b.min)));
+  const n=places.length;
+  const meals=adv?2:0, rest=adv?[120,45,0]:[0];
+  const finishBy=adv?[765,1155,to]:[to];
+  const minLeg=roads.map(row=>row.map(list=>Math.min(...list.map(e=>e.min))));
+  const minFare=roads.map(row=>row.map(list=>Math.min(...list.map(e=>e.cost))));
+  const leastPositive=Math.min(...roads.flat(2).filter(q=>q.cost>0).map(q=>q.cost));
+  for(const d of [minLeg,minFare])for(let k=0;k<n;k++)for(let i=0;i<n+2;i++)for(let j=0;j<n+2;j++)
+    d[i][j]=Math.min(d[i][j],d[i][k]+d[k][j]);
+  // A future stop cannot finish after its closing time, even with a very late exit.
+  const lastService=Math.max(...places.map(p=>Math.min(p.close,to-minLeg[p.id][end])));
+
+  const incoming=places.map((p,j)=>Math.min(...points.filter(q=>q.id!==j).map(q=>minLeg[q.id][j])));
+  const size=places.map((p,j)=>p.dur+incoming[j]),order=places.map(p=>p.id).sort((a,b)=>size[a]-size[b]);
+  const ranked=order.slice().sort((a,b)=>value[b]*size[a]-value[a]*size[b]);
+  const mustDur=places.reduce((s,p)=>s+((required>>p.id)&1)*p.dur,0);
+  const life=places.filter(p=>p.tags.includes(2)).map(p=>p.id);
+  const choices=points.map(p=>order.slice().sort((a,b)=>{
+    const priority=j=>minLeg[p.id][j]+(minFare[p.id][j]?13:0)+places[j].close*.013+
+      places[j].dur*.4+Math.hypot(p.x-points[j].x,p.y-points[j].y)*.035-((required>>j)&1)*7-score[j]*20/den;
+    return priority(a)-priority(b);
+  }));
+  // Exact dominance within a visit set, location and meal phase. An earlier state may wait.
+  const seen=new Map(),states=[];
+  let paid=null,free=null,most=null;
+  let probes=0,partial=false;
+  const startTick=Date.now();
+
+  const deadlines=places.map((p,j)=>Math.min(to-minLeg[j][end],p.close));
+
+  const early=places.map(p=>p.id).sort((a,b)=>deadlines[a]-deadlines[b]);
+  const jobs=new Int16Array(n);
+  // Earliest-deadline relaxation, dropping the longest service when a deadline is missed.
+  function deadlineBound(t,possible,loc){
+    let length=0,finish=t;
+    for(const j of early)if((possible>>j)&1){
+      const duration=j===loc?places[j].dur:size[j];
+      jobs[length++]=duration;finish+=duration;
+      if(finish>deadlines[j]){
+        let k=0;
+        for(let a=1;a<length;a++)if(jobs[k]<jobs[a])k=a;
+        finish-=jobs[k];jobs[k]=jobs[--length];
+      }
+    }
+    return length;
+  }
+  function commit(state,leg,count,worth,mask){
+    const cost=state.cost+leg.cost,time=state.time+leg.min,walk=state.walk+leg.walk;
+    if(cost>budget||time>to||walk>maxWalk)return;
+    const isMost=!most||count>most.count||(count===most.count&&cost<most.cost);
+    const match=cost?paid:free;
+    const cmp=match?(cost?worth*match.cost-match.worth*cost:count-match.count):1;
+    const wins=cmp>0||cmp===0&&(count>match.count||count===match.count&&
+     (worth>match.worth||worth===match.worth&&(walk<match.walk||walk===match.walk&&time<match.time)));
+    if(!wins&&!isMost)return;
+    const answer={count,worth,cost,time,walk,mask,leg,steps:states.slice()};
+    if(isMost)most=answer;
+    if(wins){if(cost)paid=answer;else free=answer}
+  }
+  function search(s,mask,phase,count,worth,pending){
+    // Guard resources on unusually broad inputs; interrupted searches are always labelled.
+    if(partial)return;
+    if((++probes & 8191)===0 && (Date.now()-startTick>3800 || seen.size>230000)){partial=true;return}
+    const loc=s.at,t=s.time,c=s.cost,w=s.walk;
+    if(t>finishBy[phase]||t+rest[phase]+pending+minLeg[loc][end]>to||c+minFare[loc][end]>budget)return;
+    if(!pending&&count&&phase===meals){
+      for(const r of roads[loc][end])commit(s,r,count,worth,mask);
+    }
+    // An optimistic completion can ignore ordering, but not service time or the minimum incoming leg.
+    let available=0,room=lastService-t-rest[phase],add=0,upper=count,money=c+minFare[loc][end];
+    let baseWorth=worth;
+    for(let j=0;j<n;j++){
+      if(mask&(1<<j))continue;
+      const p=places[j],arrival=Math.max(t+minLeg[loc][j],p.open);
+      const possible=arrival+p.dur<=deadlines[j]&&c+minFare[loc][j]+minFare[j][end]<=budget;
+      if(required&(1<<j)){
+        if(!possible)return;
+        money=Math.max(money,c+minFare[loc][j]+minFare[j][end]);
+        room-=p.dur+(loc===j?0:incoming[j]);upper++;baseWorth+=value[j];
+      }else if(possible){
+        if(j===loc)add=incoming[j];
+        available|=1<<j;
+      }
+    }
+    room+=add;
+    if(room<0)return;
+    let roomCount=room;
+    for(const j of order)if(available&(1<<j)){
+      if(size[j]>roomCount)break;
+      roomCount-=size[j];upper++;
+    }
+    if(upper<=count && phase===meals)return;
+    if(most&&upper>=most.count&&upper>=8&&upper<=most.count+2){
+      upper=Math.min(upper,count+deadlineBound(t,available|(required&~mask),loc));
+    }
+    const floor=Math.max(money,leastPositive);
+    const more=!most||upper>most.count||upper===most.count&&money<most.cost;
+    const zero=money===0&&(!free||upper>=free.count);
+    let positive=floor<=budget;
+    if(positive&&paid){
+      let v=adv?baseWorth:upper*den;
+      if(adv)for(const j of ranked)if(available&(1<<j)){
+        if(size[j]>room){v+=Math.ceil(value[j]*room/size[j]);break}
+        v+=value[j];room-=size[j];
+      }
+      positive=v*paid.cost>=paid.worth*floor;
+    }
+    if(!more&&!zero&&!positive)return;
+    const key=((mask*3+phase)*22+loc)*2+(c>0?1:0);
+    let bucket=seen.get(key);
+    if(bucket){
+      for(let k=bucket.length-1;k>=0;k--){
+        const a=bucket[k];
+        if(a.time<=t&&a.cost<=c&&(!adv||a.walk<=w))return;
+        if(a.time>=t&&a.cost>=c&&(!adv||a.walk>=w)){bucket[k]=bucket[bucket.length-1];bucket.pop()}
+      }
+    }else{bucket=[];seen.set(key,bucket)}
+    bucket.push(s);
+    const nextCap=more&&(!most||upper>most.count)?budget:Math.min(budget,Math.max(more?most.cost-1:0,positive?(paid&&!adv?Math.floor(upper*paid.cost/paid.count):budget):0));
+    function extend(j,meal){
+      const p=places[j],pp=meal?phase+1:phase;
+      const dur=meal?(phase?45:75):p.dur;
+      const open=meal?Math.max(p.open,phase?1050:690):p.open;
+      const due=meal?Math.min(p.close,phase?1200:840):p.close;
+      const still=pending-(!meal&&(required&(1<<j))?dur:0);
+      const deadline=Math.min(due,finishBy[pp],to-rest[pp]-still-minLeg[j][end]);
+      if(Math.max(open,t+minLeg[loc][j])+dur>deadline)return;
+      for(const r of roads[loc][j]){
+        const cost=c+r.cost,walk=w+r.walk;
+        if(cost+minFare[j][end]>nextCap||walk>maxWalk)continue;
+        const begin=Math.max(open,t+r.min),time=begin+dur;
+        if(time>deadline)continue;
+        const el={time,cost,walk,at:j,begin,kind:meal?(phase?'dinner':'lunch'):'visit',r};
+        states.push(el);
+        if(meal)search(el,mask,pp,count,worth,still);
+        else search(el,mask|1<<j,pp,count+1,worth+value[j],still);
+        states.pop();
+      }
+    }
+    const dueNow=phase<meals&&t>=(phase?985:640);
+    if(dueNow)for(const j of life)extend(j,true);
+    for(const j of choices[loc])if(!(mask&(1<<j))&&(available|required)&(1<<j))extend(j,false);
+    if(!dueNow&&phase<meals)for(const j of life)extend(j,true);
+  }
+  search({time:from,cost:0,walk:0,at:start},0,0,0,0,mustDur);
+  function itinerary(a){
+    if(!a)return null;
+    const events=[];let prev=start,clock=from;
+    function travel(r,at){
+      if(r.min)events.push({kind:'ride',at,start:clock,end:clock+r.min,cost:r.cost,walk:r.walk,mode:r.mode,origin:prev,transfer:!!r.transfer});
+      clock+=r.min;prev=at;
+    }
+    for(const e of a.steps){
+      travel(e.r,e.at);
+      if(clock<e.begin)events.push({kind:'wait',start:clock,end:e.begin,at:e.at,cost:0,walk:0});
+      events.push({kind:e.kind,at:e.at,start:e.begin,end:e.time,cost:0,walk:0});
+      clock=e.time;
+    }
+    travel(a.leg,end);
+    return {events,count:a.count,mask:a.mask,cost:a.cost,walk:a.walk,arrive:a.time,transfers:events.filter(e=>e.transfer).length,affinity:(a.worth/den-a.count)/2,value:a.worth/den};
+  }
+  return {partial,paid:itinerary(paid),free:itinerary(free),most:itinerary(most)};
+ }
+ return {points,places,ports,solve,modes,options,groups};
+})();
+if(typeof module!=='undefined')module.exports=Macau;
+if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope)self.onmessage=e=>self.postMessage(Macau.solve(e.data));
+
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id),{points,places,modes}=Macau;
+const icons=['culture','bag','cup','game'],tags=['人文','商业','生活','娱乐'],rideIcons=['walk','bus','rail','taxi','bus'];
+const ic=k=>'<svg class="ic" aria-hidden="true"><use href="#ic-'+k+'"/></svg>';
+const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const minutes=s=>s.split(':').reduce((a,n)=>60*a+Number(n),0);
+
+const names=p=>p.tags.map(x=>tags[x]).join(' · ');
+const code=i=>points[i].code;
+const isAdv=()=>mode==='advanced';
+let mode='basic',must=new Set([0,16]),cfg,result,kind='paid',generation=0,worker=null,timer,toastTimer;
+
+$('choices').innerHTML=places.map(p=>'<button type="button" title="'+p.code+' · '+p.title+'｜'+names(p)+'" aria-label="'+p.code+' '+p.title+' '+names(p)+'" data-pick="'+p.id+'">'+p.code+ic('check')+'</button>').join('');
+$('sliders').innerHTML=tags.map((tag,i)=>'<label class="weight c'+i+'">'+ic(icons[i])+'<span>'+tag+'</span><input type="range" min="0" max="100" step="1" value="'+[80,40,60,70][i]+'" id="w'+i+'"><output id="o'+i+'" for="w'+i+'"></output></label>').join('');
+function flash(msg){
+  $('toast').textContent=msg;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),2400);
+}
+function sync(){
+ for(let j=0;j<4;j++){
+   const w=$('w'+j);w.style.setProperty('--fill',w.value+'%');$('o'+j).textContent=w.value;
+ }
+ $('basic').setAttribute('aria-pressed',!isAdv());$('advanced').setAttribute('aria-pressed',isAdv());
+ document.body.dataset.mode=mode;
+ for(const e of document.querySelectorAll('.must,.pref,#timing'))e.hidden=!isAdv();
+ const target=isAdv()?$('timing'):$('basic-time');
+ if($('timepair').parentElement!==target){
+   if(isAdv())target.insertBefore($('timepair'),$('walkLabel'));else target.appendChild($('timepair'));
+ }
+ $('prefhint').textContent='权重越高越优先';
+ $('mcount').textContent='已选 '+must.size+' 个';$('clear').disabled=!must.size;
+ document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',must.has(+b.dataset.pick)));
+ $('duration').textContent=($('from').value||'--:--')+' – '+($('to').value||'--:--');
+
+ $('walkLabel').hidden=!isAdv();$('walk').disabled=!isAdv();
+
+ $('less').disabled=+$('people').value<=1;$('more').disabled=+$('people').value>=50;
+}
+function read(){
+ const a={mode,start:+$('enter').value,end:+$('exit').value,people:+$('people').value,budget:+$('budget').value,must:isAdv()?[...must]:[],weights:isAdv()?tags.map((_,i)=>+$('w'+i).value):[],from:minutes($('from').value),to:minutes($('to').value),walk:isAdv()?+$('walk').value:1440};
+ const err=!$('people').validity.valid?'人数请填写 1 至 50 的整数。':!$('budget').validity.valid?'全团预算应在 0 到 999999 澳门元之间，最多两位小数。':!$('from').value||!$('to').value||a.from>=a.to?'请在同一天内安排出发时间和较晚的抵达时间。':isAdv()&&!$('walk').validity.valid?'步行上限请填写 0 至 1440 之间的整数分钟。':'';
+ $('invalid').textContent=err;$('invalid').hidden=!err;
+ return err?null:a;
+}
+function schedule(delay=165,manual=false){
+ sync();
+ clearTimeout(timer);if(worker){worker.terminate();worker=null}
+ const id=++generation,newcfg=read();
+ $('export').disabled=true;$('result').classList.remove('updating');
+ if(!newcfg){$('basic-stats').replaceChildren();$('plan').querySelector('span').textContent='生成行程';$('summary').setAttribute('aria-busy','false');result=null;cfg=null;draw(null);$('summary').innerHTML='<div class="busy">请先修正行程设置中的输入。</div>';return}
+ cfg=newcfg;result=null;
+ $('result').classList.add('updating');$('plan').querySelector('span').textContent='正在计算…';
+ $('summary').setAttribute('aria-busy','true');
+ draw(null);$('basic-stats').classList.add('waiting');
+ timer=setTimeout(()=>{
+   let done=false;
+   function receive(data){
+     if(id!==generation||done)return;
+     done=true;
+     if(worker){worker.terminate();worker=null}
+     result=data;kind=data.paid?'paid':data.free?'free':'most';
+     $('result').classList.remove('updating');$('plan').querySelector('span').textContent='生成行程';$('summary').setAttribute('aria-busy','false');
+     show();
+     if(manual){
+       if(matchMedia('(max-width:760px)').matches)(isAdv()?$('map'):$('basic-stats')).scrollIntoView({behavior:'smooth',block:'start'});
+       else flash(data.most?'已根据当前条件生成行程':data.partial?'搜索达到上限，暂未找到可行路线':'当前条件下没有可行路线');
+     }
+   }
+   function local(){
+     if(id!==generation||done)return;
+     try{receive(Macau.solve(newcfg))}catch(e){$('summary').setAttribute('aria-busy','false');$('basic-stats').replaceChildren();$('summary').innerHTML='<div class="busy">计算未完成，请重置行程设置后重试。</div>';$('result').classList.remove('updating');$('plan').querySelector('span').textContent='重新生成';console.error(e)}
+   }
+   try{
+     if(!window.Worker){local();return}
+     const workerSource=document.getElementById('solver-source').textContent;
+     const url=URL.createObjectURL(new Blob([workerSource],{type:'text/javascript'}));
+     try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}worker.onmessage=e=>receive(e.data);worker.onerror=e=>{e.preventDefault();local()};worker.postMessage(newcfg);
+   }catch{local()}
+ },delay);
+}
+function toggle(j){if(must.has(j))must.delete(j);else must.add(j);schedule(40)}
+$('form').addEventListener('submit',e=>{e.preventDefault();schedule(0,true)});
+$('form').addEventListener('input',()=>schedule());
+$('choices').onclick=e=>{const b=e.target.closest('[data-pick]');if(b)toggle(+b.dataset.pick)};
+['basic','advanced'].forEach(k=>$(k).onclick=()=>{if(mode!==k){mode=k;schedule(0)}});
+$('more').onclick=()=>{$('people').value=Math.min(50,Math.max(1,Math.floor(+$('people').value)+1));schedule(50)};
+$('less').onclick=()=>{$('people').value=Math.max(1,Math.min(50,Math.ceil(+$('people').value)-1));schedule(50)};
+$('swap').onclick=()=>{const prev=$('enter').value;$('enter').value=$('exit').value;$('exit').value=prev;schedule(0)};
+$('reset').onclick=()=>{HTMLFormElement.prototype.reset.call($('form'));mode='basic';must=new Set([0,16]);$('timing').open=false;zoom(1);schedule(0);flash('已恢复默认设置')};
+$('clear').onclick=()=>{must.clear();schedule(0)};
+function draw(route){
+ let parts='',markup='',used=new Set(),onlyMeal=new Set();
+ if(route){
+    for(const e of route.events){
+      if(e.kind==='visit')used.add(e.at);
+      if(e.kind==='lunch'||e.kind==='dinner')onlyMeal.add(e.at);
+      if(e.kind!=='ride')continue;
+      const a=points[e.origin],b=points[e.at],dx=b.x-a.x,dy=b.y-a.y;
+      const len=Math.hypot(dx,dy);
+      let best=Infinity,x,y;
+      // Curve long hops around other markers, keeping short links straight.
+      for(const offset of [0,24,-24,50,-50,82,-82,120,-120]){
+        const qx=(a.x+b.x)/2-dy*offset/len,qy=(a.y+b.y)/2+dx*offset/len;
+        let loss=Math.abs(offset);
+        for(const v of points){
+          if(v===a||v===b)continue;
+          const t=((v.x-a.x)*dx+(v.y-a.y)*dy)/(len*len);
+          if(t<=0||t>=1)continue;
+          const d=Math.hypot(a.x+dx*t-2*(1-t)*t*offset*dy/len-v.x,a.y+dy*t+2*(1-t)*t*offset*dx/len-v.y);
+          loss+=Math.max(0,29-d)*18;
+        }
+        if(loss<best){x=qx;y=qy;best=loss}
+      }
+      const mx=(a.x+2*x+b.x)/4,my=(a.y+2*y+b.y)/4;
+      const line='M'+a.x+' '+a.y+' Q'+x+' '+y+' '+b.x+' '+b.y;
+      parts+='<g class="tripline"><path d="'+line+'" stroke="white" stroke-width="8"/><path d="'+line+'" stroke="#07887b" stroke-width="4.6" '+(e.mode===0?'stroke-dasharray="6 6"':'')+'/><path d="M-6-5L1 0l-7 5" transform="translate('+mx+' '+my+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')" stroke="#fff" stroke-width="6"/><path d="M-6-5L1 0l-7 5" transform="translate('+mx+' '+my+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')" stroke="#087f73" stroke-width="3.8"/></g>';
+    }
+ }
+ $('lines').innerHTML=parts;
+ places.forEach(p=>{
+   const i=p.id,sel=isAdv()&&must.has(i),hit=used.has(i)||onlyMeal.has(i),lab=sel?'必去':hit?'已规划':'可选';
+   markup+='<g class="pin '+(sel?'req':hit?'hit':'')+'" transform="translate('+p.x+' '+p.y+')" data-spot="'+i+'" role="button" tabindex="0" aria-label="查看'+p.code+' '+p.title+'，'+lab+'"><title>'+p.code+' · '+p.title+' / '+names(p)+'</title><circle r="27" fill="transparent"/><circle class="plate" r="20"/><text y="7">'+p.code+'</text></g>';
+ });
+ [20,21].forEach(i=>{
+  const p=points[i],a=+$('enter').value===i,b=+$('exit').value===i,cap=a&&b?'起终':a?'起':b?'终':'',w=cap.length===2?132:cap?116:96;
+  markup+='<g transform="translate('+(i===21?71:p.x)+' '+p.y+')" class="port"><rect x="'+(-w/2)+'" y="-20" width="'+w+'" height="40" rx="11" fill="'+(cap?'#173e4b':'#667b82')+'"/>'+(cap?'<rect x="'+(-w/2+5)+'" y="-15" rx="7" width="'+(w-88)+'" height="30" fill="'+(a?'#098e80':'#f27b47')+'"/><text x="-39" y="6" font-size="15">'+cap+'</text>':'')+'<text x="'+((w-89)/2)+'" y="6.5" font-size="16.5">'+p.title+'</text></g>';
+ });
+ $('marks').innerHTML=markup;
+}
+let scale=1,tx=0,ty=0,drag;
+function zoom(z){
+ scale=Math.max(1,Math.min(z,2.8));
+ const rect=$('map').getBoundingClientRect();
+ tx=Math.min((scale-1)*rect.width/2,Math.max(-(scale-1)*rect.width/2,tx));
+ ty=Math.min((scale-1)*rect.height/2,Math.max(-(scale-1)*rect.height/2,ty));
+ if(scale===1)tx=ty=0;
+ $('mapinner').style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')';$('map').classList.toggle('zooming',scale>1);
+ document.querySelector('[data-zoom=in]').disabled=scale>=2.8;document.querySelector('[data-zoom=out]').disabled=scale<=1;
+}
+document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>zoom(b.dataset.zoom==='fit'?1:scale+(b.dataset.zoom==='in'?0.45:-0.45)));
+$('mapinner').onpointerdown=e=>{if(scale===1||e.target.closest('.pin'))return;drag={x:e.clientX-tx,y:e.clientY-ty};$('mapinner').setPointerCapture(e.pointerId)};
+$('mapinner').onpointermove=e=>{if(!drag)return;tx=e.clientX-drag.x;ty=e.clientY-drag.y;zoom(scale)};
+$('mapinner').onlostpointercapture=()=>drag=null;
+window.addEventListener('resize',()=>zoom(scale));
+$('marks').onclick=e=>{const p=e.target.closest('[data-spot]');if(p)openPlace(+p.dataset.spot)};
+$('marks').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.closest('[data-spot]')?.dispatchEvent(new MouseEvent('click',{bubbles:true}))}};
+function desc(e){
+ if(e.kind==='ride')return modes[e.mode]+(e.transfer?'（换乘 1 次）':'')+' · '+(e.end-e.start)+' 分钟';
+ if(e.kind==='lunch')return '午餐与午休';
+ if(e.kind==='dinner')return '晚餐';
+ if(e.kind==='wait')return '等候';
+ return '游览 '+code(e.at);
+}
+function timeline(r){
+ let list='<div class="event terminal"><time>'+time(cfg.from)+'</time><b>起</b><strong>'+code(cfg.start)+'</strong><small>出发</small></div>';
+ for(const e of r.events){
+   const p=points[e.at];
+   if(e.kind==='ride')list+='<div class="leg"><span>'+ic(rideIcons[e.mode])+desc(e)+'</span><small>'+(e.cost?e.cost+' MOP':'免费')+'</small></div>';
+   else if(e.kind==='visit')list+='<div class="event stop"><time>'+time(e.start)+'</time><b class="'+(isAdv()&&must.has(e.at)?'req':'')+'">'+p.code+'</b><div><strong>'+p.title+'</strong><small>'+names(p)+'</small></div><span>'+p.dur+' 分钟</span></div>';
+   else list+='<div class="event meal"><time>'+time(e.start)+'</time><b>'+ic(e.kind==='wait'?'clock':'cup')+'</b><div>'+p.code+' · '+desc(e)+'</div><span>'+(e.end-e.start)+' 分钟</span></div>';
+ }
+ return list+'<div class="event terminal"><time>'+time(r.arrive)+'</time><b>终</b><strong>'+code(cfg.end)+'</strong><small>抵达</small></div>';
+}
+function show(){
+ $('basic-stats').replaceChildren();$('basic-stats').classList.remove('waiting');const r=result[kind];draw(r);$('export').disabled=!r;
+ if(!r){
+   let why=isAdv()?'可尝试减少必去景点，放宽步行上限或延长行程。':'请尝试增加预算或延长出行时间。';
+   if(isAdv()&&(cfg.from>765||cfg.to<1095))why='进阶版需要在 11:30–14:00 完成 75 分钟餐休，在 17:30–20:00 完成 45 分钟晚餐。请调整出行时间。';
+   else if(cfg.must.some(i=>Math.max(places[i].open,cfg.from)+places[i].dur>Math.min(cfg.to,places[i].close)))why='有必去景点的开放时段与行程不匹配。请从景点图鉴核对开放时间。';
+   else if(cfg.must.reduce((s,i)=>s+places[i].dur,0)+(isAdv()?120:0)>cfg.to-cfg.from)why='仅游览和餐休时长就已超出可用时间，请减少必去景点或延长行程。';
+   else if(cfg.start!==cfg.end&&cfg.budget<Math.min(cfg.people*6,Math.ceil(cfg.people/4)*21))why='模拟路网中两地之间需要付费交通，当前全团预算不足。可增加预算或调整口岸。';
+   if(result.partial)why='已达到本次搜索上限，暂未找到可行方案。请试着缩短时段或调整设置后重试。';
+   $('summary').innerHTML='<div class="empty">'+ic('route')+'<h2>'+(result.partial?'暂未找到行程':'没有满足全部条件的行程')+'</h2><p>'+why+'</p><button class="outlined" id="fix">调整设置</button></div>';
+   $('fix').onclick=()=>$('form').scrollIntoView({behavior:'smooth'});return;
+ }
+ const switches=[['paid',isAdv()?'偏好优先':result.partial?'按 N/C 选':'最高 N/C'],['most',result.partial?'多景点':'景点最多'],['free','免费路线']].filter(([k])=>result[k]).map(([k,n])=>'<button data-view="'+k+'" aria-pressed="'+(k===kind)+'">'+n+'</button>').join('');
+ const duration=r.arrive-cfg.from;
+ const stats=[['pin','游览景点',r.count,'个'],['wallet','交通总费',r.cost,'MOP'],['clock','行程时长',Math.floor(duration/60)+'<small>时</small>'+String(duration%60).padStart(2,'0'),'分'],['chart','N/C',r.cost?(r.count/r.cost).toFixed(3):'—','']];
+ const numbers='<div class="metrics">'+stats.map(([i,label,v,u])=>'<div><span>'+ic(i)+label+'</span><b>'+v+(u?'<small>'+u+'</small>':'')+'</b></div>').join('')+'</div>';
+ const note=result.partial?'已达搜索上限，展示当前可行方案，未证明最优。':!r.cost?'本路线全程免费，N/C 无定义。':kind==='most'?'优先游览更多景点，数量相同时选费用更低的行程。':isAdv()?'偏好加权后为 '+(r.value/r.cost).toFixed(3)+'，N/C 仍按实际景点数计算。':'N/C 为每澳门元可游览的景点数。';
+ const info='<div class="statnote">'+ic('info')+'<span>'+note+'</span></div>';
+ if(!isAdv())$('basic-stats').innerHTML='<section class="panel totals"><h2>行程概览</h2>'+numbers+info+'</section>';
+ $('summary').innerHTML='<div class="headline top"><h2>行程方案</h2><button id="copy" class="subtle">'+ic('copy')+'复制行程</button></div><div class="tabs">'+switches+'</div>'+(isAdv()?numbers+info:'')+'<div class="headline routehead"><h3>详细行程</h3><small>步行 '+r.walk+' 分钟</small></div><div class="timeline" tabindex="0" aria-label="详细行程，可滚动查看">'+timeline(r)+'</div>';
+ $('copy').onclick=copyTrip;
+ document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{if(!result)return;kind=b.dataset.view;show()});
+}
+
+function dialog(title,body){
+ $('dialogtitle').textContent=title;$('content').innerHTML=body;if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0;
+}
+$('shut').onclick=()=>$('dialog').close();
+$('dialog').onclick=e=>{let rect=$('dialog').getBoundingClientRect();if(e.target===$('dialog')&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))$('dialog').close()};
+function placeCard(p){
+ return '<div class="place"><b>'+p.code+'</b><div><strong>'+p.title+'</strong><span>'+names(p)+'</span><small>'+time(p.open)+'–'+time(p.close)+' · 游览 '+p.dur+' 分钟</small></div>'+(isAdv()?'<button data-add="'+p.id+'" aria-pressed="'+must.has(p.id)+'">'+(must.has(p.id)?'已选中':'+ 必去')+'</button>':'')+'</div>';
+}
+function openPlace(id){
+ const p=places[id];dialog('景点 '+p.code,placeCard(p)+'<p>'+Macau.groups[p.zone]+' · '+(p.tags.includes(2)?'可安排用餐与休息':'仅安排游览')+(p.rail?' · 有轻轨接驳':'')+(p.shuttle>=0?' · 发财车接驳'+code(p.shuttle):'')+'</p><button class="outlined" id="all">查看全部景点</button>');$('all').onclick=catalog;
+}
+$('content').onclick=e=>{
+ const b=e.target.closest('[data-add]');if(!b||!isAdv())return;
+ const j=+b.dataset.add;toggle(j);b.textContent=must.has(j)?'已选中':'+ 必去';b.setAttribute('aria-pressed',must.has(j));
+};
+function catalog(){
+ const caption='20 个模拟景点，澳门半岛 12 个，路氹 8 个。'+(isAdv()?'可在此添加或取消必去景点。':'');
+ dialog('景点图鉴','<p>'+caption+'</p>'+Macau.groups.map((title,zone)=>{
+   const items=places.filter(p=>p.zone===zone);
+   return '<h3>'+title+'<small>'+items.length+' 个</small></h3>'+items.map(placeCard).join('');
+ }).join(''));
+}
+$('catalog').onclick=catalog;
+const explain='<h3>四种权重如何生效</h3><p>每种权重可设为 0–100，系统会除以权重总和。全部为 0 时四类等权。多标签景点取所含标签的平均权重，避免标签多就天然占优。例如只有人文权重为 100 时，纯人文景点得 1 分，人文兼生活得 0.5 分。</p><p>进阶版把每个景点的价值设为 1 + 2 × 偏好分，以全程价值之和除以全团交通费排序，仍单独显示实际 N/C。</p>';
+$('explain').onclick=()=>dialog('偏好权重',explain);
+$('help').onclick=()=>dialog('规划说明','<h3>两个版本</h3><p>基础版只需选择两个口岸、人数、最高交通总预算与出行时段，在开放时间内最大化 N/C。N 是完成游览的不同景点数量，C 是从入口岸到出口岸的全团交通费。进阶版额外考虑必去景点、偏好加权、累计步行和两次餐休。</p>'+explain+'<h3>算法与免费方案</h3><p>结合状态压缩与分支限界，按已游览集合、当前位置和餐休进度保留可行的时间、费用与步行组合。若有免费路线，就单独选出景点最多的一条，交通费为零时不计算比值。每个景点只计一次，用餐和等候不会增加景点数。若计算达到时间或内存上限，系统会标明结果仅为当前可行解。</p><h3>出行规则</h3><p>半岛口岸合并青茂与拱北。进阶版在生活类景点安排午餐和午休（11:30–14:00 内连续 75 分钟）以及晚餐（17:30–20:00 内 45 分钟）。可调整出发和最晚抵达时间。</p><h3>模拟交通</h3><p>步行免费，单段限 30 分钟。公交每人 6 澳门元，模拟一次换乘不加价。轻轨限部分点，每人 6–12 元。打车每车按 4 人估算，首 1.6 公里 21 元，其后每 220 米加 2 元，不足向上取整。发财车限半岛口岸与 D、L 以及横琴口岸与 P、R 双向往返，免费且已计候车时间。分段费用为全团合计。</p><p>本站采用抽象位置和预设时长，未接入实际地图、实时票价或班次。图中实线代表乘车，虚线代表步行。点击地图上的字母可查看景点详情。</p>');
+function textTrip(){
+ if(!result)return '';
+ const r=result[kind],title={paid:isAdv()?'偏好优先':'最高 N/C',most:'景点最多',free:'免费路线'}[kind];
+ return ['澳门漫游 · 一日游行程（模拟）', (isAdv()?'进阶版':'基础版')+' · '+(result.partial?'当前可行方案':title)+' · '+cfg.people+' 人',code(cfg.start)+' → '+code(cfg.end)+' ｜ '+time(cfg.from)+'–'+time(r.arrive),'全团交通预算 '+cfg.budget+' MOP ｜ 交通费 '+r.cost+' MOP ｜ 步行 '+r.walk+' 分钟',...(isAdv()?['必去景点 '+(cfg.must.map(code).join('、')||'无')+' ｜ '+tags.map((s,i)=>s+cfg.weights[i]).join(' ')]:[]),'景点数 '+r.count+' ｜ N/C '+(r.cost?(r.count/r.cost).toFixed(4):'无定义（免费）'),'',...r.events.map(e=>time(e.start)+'–'+time(e.end)+'  '+(e.kind==='ride'?code(e.origin)+' → '+code(e.at)+'  '+desc(e)+'  '+e.cost+' MOP':e.kind==='visit'?desc(e)+' · '+points[e.at].title:code(e.at)+' · '+desc(e))),time(r.arrive)+'  抵达'+code(cfg.end),'','模拟路线仅供算法演示，费用不含餐饮与门票。'].join('\r\n');
+}
+async function copyTrip(){
+ const text=textTrip();if(!text)return;
+ try{await navigator.clipboard.writeText(text);flash('行程已复制')}catch{dialog('复制行程','<textarea readonly rows="14" aria-label="行程文本"></textarea>');const t=$('content').querySelector('textarea');t.value=text;t.select()}
+}
+$('export').onclick=()=>{const val=textTrip();if(!val)return;const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\uFEFF',val],{type:'text/plain;charset=utf-8'}));link.download='澳门漫游-'+(isAdv()?'进阶版':'基础版')+'行程.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)};
+zoom(1);schedule(0);
+</script>
+</body></html>
